@@ -4,17 +4,24 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title>SQL计算多个模型分的PSI - 胡子叔叔的小站</title><meta name="description" content="个人学习记录"><meta property="og:title" content="SQL计算多个模型分的PSI" />
-<meta property="og:description" content="RT，SQL批量计算各个模型分的PSI，更方便的搭建模型分稳定性的监控，满足模型应用的充分条件 — 样本分布一致性" />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://unclehuzi.github.io/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/" /><meta property="og:image" content="https://unclehuzi.github.io/" /><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2021-06-18T11:15:35+08:00" />
-<meta property="article:modified_time" content="2021-06-21T11:15:35+08:00" />
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://unclehuzi.github.io/"/>
+        <title>SQL计算多个模型分的PSI - 胡子叔叔的小站</title><meta name="description" content="个人学习记录"><meta property="og:url" content="https://unclehuzi.github.io/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/">
+  <meta property="og:site_name" content="胡子叔叔的小站">
+  <meta property="og:title" content="SQL计算多个模型分的PSI">
+  <meta property="og:description" content="RT，SQL批量计算各个模型分的PSI，更方便的搭建模型分稳定性的监控，满足模型应用的充分条件 — 样本分布一致性">
+  <meta property="og:locale" content="en">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2021-06-18T11:15:35+08:00">
+    <meta property="article:modified_time" content="2021-06-21T11:15:35+08:00">
+    <meta property="article:tag" content="Model">
+    <meta property="article:tag" content="SQL">
+    <meta property="article:tag" content="Python">
+    <meta property="og:image" content="https://unclehuzi.github.io/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/featured-image_hu_10d755e98224d50.jpg">
 
-<meta name="twitter:title" content="SQL计算多个模型分的PSI"/>
-<meta name="twitter:description" content="RT，SQL批量计算各个模型分的PSI，更方便的搭建模型分稳定性的监控，满足模型应用的充分条件 — 样本分布一致性"/>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://unclehuzi.github.io/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/featured-image_hu_10d755e98224d50.jpg">
+  <meta name="twitter:title" content="SQL计算多个模型分的PSI">
+  <meta name="twitter:description" content="RT，SQL批量计算各个模型分的PSI，更方便的搭建模型分稳定性的监控，满足模型应用的充分条件 — 样本分布一致性">
 <meta name="application-name" content="胡子叔叔的小站">
 <meta name="apple-mobile-web-app-title" content="胡子叔叔的小站"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -55,7 +62,17 @@
         title="https://s2.loli.net/2022/05/28/gVFfRHDzYneST3J.png" />胡子叔叔的小站</a>
         </div>
         <div class="menu">
-            <div class="menu-inner"><a class="menu-item" href="/posts/"> 文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/about/"> About </a><a class="menu-item" href="https://github.com/unclehuzi/unclehuzi.github.io" title="GitHub" rel="noopener noreffer" target="_blank"><i class='fab fa-github fa-fw'></i>  </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+            <div class="menu-inner"><a class="menu-item" href="/posts/">
+                            文章
+                        </a><a class="menu-item" href="/tags/">
+                            标签
+                        </a><a class="menu-item" href="/categories/">
+                            分类
+                        </a><a class="menu-item" href="/about/">
+                            About
+                        </a><a class="menu-item" href="https://github.com/unclehuzi/unclehuzi.github.io" title="GitHub" rel="noopener noreffer" target="_blank">
+                            <i class='fab fa-github fa-fw'></i>
+                        </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
                         <input type="text" placeholder="Search titles or contents..." id="search-input-desktop">
                         <a href="#" class="search-button search-toggle" id="search-toggle-desktop" title="Search">
                             <i class="fa-solid fa-search fa-fw"></i>
@@ -66,7 +83,7 @@
                         <span class="search-button search-loading" id="search-loading-desktop">
                             <i class="fa-solid fa-spinner fa-fw fa-spin"></i>
                         </span>
-                    </span><a class="menu-item" href="/index.xml" title="RSS"><i class="fa-solid fa-rss fa-fw" title="RSS"></i> </a><a href="#" onclick="return false;" class="menu-item theme-switch" title="Switch Theme">
+                    </span><a href="#" onclick="return false;" class="menu-item theme-switch" title="Switch Theme">
                     <i class="fa-solid fa-adjust fa-fw"></i>
                 </a>
             </div>
@@ -105,8 +122,7 @@
                     <a href="#" class="search-cancel" id="search-cancel-mobile">
                         Cancel
                     </a>
-                </div><a class="menu-item" href="/posts/" title="">文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/about/" title="">About</a><a class="menu-item" href="https://github.com/unclehuzi/unclehuzi.github.io" title="GitHub" rel="noopener noreffer" target="_blank"><i class='fab fa-github fa-fw'></i></a><div class="menu-item"><a href="/index.xml" title="RSS"><i class="fa-solid fa-rss fa-fw" title="RSS"></i> </a>
-                <span>&nbsp;|&nbsp;</span><a href="#" onclick="return false;" class="theme-switch" title="Switch Theme">
+                </div><a class="menu-item" href="/posts/" title="">文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/about/" title="">About</a><a class="menu-item" href="https://github.com/unclehuzi/unclehuzi.github.io" title="GitHub" rel="noopener noreffer" target="_blank"><i class='fab fa-github fa-fw'></i></a><div class="menu-item"><a href="#" onclick="return false;" class="theme-switch" title="Switch Theme">
                     <i class="fa-solid fa-adjust fa-fw"></i>
                 </a>
             </div></div>
@@ -128,7 +144,15 @@
         data-sizes="auto"
         alt="/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/featured-image.jpg"
         title="/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/featured-image.jpg" /></div><div class="single-card" data-image="true"><h2 class="single-title animated flipInX">SQL计算多个模型分的PSI</h2><h2 class="single-subtitle">模型稳定性评价指标</h2><div class="post-meta">
-                <div class="post-meta-line"><span class="post-author"><a href="https://www.linkedin.com/in/unclehuzi/" title="Author" target="_blank" rel="noopener noreffer author" class="author"><i class="fa-solid fa-user-circle fa-fw"></i>胡子叔叔</a></span>&nbsp;<span class="post-category">published in <a href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-regular fa-folder fa-fw"></i>数据分析</a>&nbsp;<a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder fa-fw"></i>机器学习</a></span></div>
+                <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><img
+        class="lazyload avatar"
+        src="/svg/loading.min.svg"
+        data-src="https://unclehuzi.github.io/images/avatar.png"
+        data-srcset="https://unclehuzi.github.io/images/avatar.png, https://unclehuzi.github.io/images/avatar.png 1.5x, https://unclehuzi.github.io/images/avatar.png 2x"
+        data-sizes="auto"
+        alt="https://unclehuzi.github.io/images/avatar.png"
+        title="https://unclehuzi.github.io/images/avatar.png" /><span class="post-author-name">胡子叔叔&nbsp;</span>
+                            </a></span><span class="post-category">published in <a href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-regular fa-folder fa-fw"></i>数据分析</a>&nbsp;<a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder fa-fw"></i>机器学习</a></span></div>
                 <div class="post-meta-line"><span><i class="fa-regular fa-calendar-alt fa-fw"></i>&nbsp;<time datetime="2021-06-18">2021-06-18</time></span>&nbsp;<span><i class="fa-solid fa-pencil-alt fa-fw"></i>&nbsp;974 words</span>&nbsp;
                     <span><i class="fa-regular fa-clock fa-fw"></i>&nbsp;5 minutes</span>&nbsp;</div>
             </div>
@@ -145,7 +169,7 @@
     <li><a href="#计算样例">计算样例</a></li>
     <li><a href="#sql实现">SQL实现</a>
       <ul>
-        <li><a href="#1-列转行hahahugoshortcodes5hbhb"><a href="HAHAHUGOSHORTCODEs5HBHB">1. 列转行</a></a></li>
+        <li><a href="#1-列转行">1. 列转行</a></li>
         <li><a href="#2-基于基准数据统计各箱nums">2. 基于基准数据统计各箱nums</a>
           <ul>
             <li><a href="#等频分箱">等频分箱</a></li>
@@ -183,98 +207,98 @@
 <h2 id="计算样例">计算样例</h2>
 <p>以某一个模型分为例，计算跨期的psi</p>
 <table>
-<thead>
-<tr>
-<th>bucket</th>
-<th>excepted_num</th>
-<th>except_rate</th>
-<th>actual_num</th>
-<th>actual_rate</th>
-<th>psi</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>26780</td>
-<td>0.1010</td>
-<td>31779</td>
-<td>0.1359</td>
-<td>0.01036</td>
-</tr>
-<tr>
-<td>2</td>
-<td>26355</td>
-<td>0.0994</td>
-<td>27439</td>
-<td>0.1173</td>
-<td>0.00298</td>
-</tr>
-<tr>
-<td>3</td>
-<td>26532</td>
-<td>0.1000</td>
-<td>26008</td>
-<td>0.1112</td>
-<td>0.00118</td>
-</tr>
-<tr>
-<td>4</td>
-<td>27416</td>
-<td>0.1034</td>
-<td>25816</td>
-<td>0.1104</td>
-<td>0.00046</td>
-</tr>
-<tr>
-<td>5</td>
-<td>26495</td>
-<td>0.0999</td>
-<td>24113</td>
-<td>0.1031</td>
-<td>0.00010</td>
-</tr>
-<tr>
-<td>6</td>
-<td>26588</td>
-<td>0.1002</td>
-<td>23146</td>
-<td>0.0990</td>
-<td>0.00002</td>
-</tr>
-<tr>
-<td>7</td>
-<td>25957</td>
-<td>0.0979</td>
-<td>21176</td>
-<td>0.0905</td>
-<td>0.00057</td>
-</tr>
-<tr>
-<td>8</td>
-<td>27530</td>
-<td>0.1038</td>
-<td>21442</td>
-<td>0.0917</td>
-<td>0.00150</td>
-</tr>
-<tr>
-<td>9</td>
-<td>25898</td>
-<td>0.0976</td>
-<td>18310</td>
-<td>0.0783</td>
-<td>0.00428</td>
-</tr>
-<tr>
-<td>10</td>
-<td>25710</td>
-<td>0.0969</td>
-<td>14682</td>
-<td>0.0628</td>
-<td>0.01484</td>
-</tr>
-</tbody>
+  <thead>
+      <tr>
+          <th>bucket</th>
+          <th>excepted_num</th>
+          <th>except_rate</th>
+          <th>actual_num</th>
+          <th>actual_rate</th>
+          <th>psi</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>26780</td>
+          <td>0.1010</td>
+          <td>31779</td>
+          <td>0.1359</td>
+          <td>0.01036</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>26355</td>
+          <td>0.0994</td>
+          <td>27439</td>
+          <td>0.1173</td>
+          <td>0.00298</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>26532</td>
+          <td>0.1000</td>
+          <td>26008</td>
+          <td>0.1112</td>
+          <td>0.00118</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>27416</td>
+          <td>0.1034</td>
+          <td>25816</td>
+          <td>0.1104</td>
+          <td>0.00046</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>26495</td>
+          <td>0.0999</td>
+          <td>24113</td>
+          <td>0.1031</td>
+          <td>0.00010</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>26588</td>
+          <td>0.1002</td>
+          <td>23146</td>
+          <td>0.0990</td>
+          <td>0.00002</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>25957</td>
+          <td>0.0979</td>
+          <td>21176</td>
+          <td>0.0905</td>
+          <td>0.00057</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>27530</td>
+          <td>0.1038</td>
+          <td>21442</td>
+          <td>0.0917</td>
+          <td>0.00150</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>25898</td>
+          <td>0.0976</td>
+          <td>18310</td>
+          <td>0.0783</td>
+          <td>0.00428</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>25710</td>
+          <td>0.0969</td>
+          <td>14682</td>
+          <td>0.0628</td>
+          <td>0.01484</td>
+      </tr>
+  </tbody>
 </table>
 <p>以上例子最终得到 $PSI=\sum_{i=1}^{10}(psi)=0.0362$</p>
 <h2 id="sql实现">SQL实现</h2>
@@ -288,109 +312,109 @@
         title="psi" /></p>
 <p>我们希望得到的是从存有各个模型分的表（命名为 <code>score</code>）得到上图👆，<code>score</code>表样例如下</p>
 <table>
-<thead>
-<tr>
-<th>no</th>
-<th>week</th>
-<th>scoreA</th>
-<th>scoreB</th>
-<th>scoreC</th>
-<th>scoreD</th>
-<th>scoreE</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>a1</td>
-<td>9</td>
-<td>617</td>
-<td>481</td>
-<td>773</td>
-<td>671.68</td>
-<td>561</td>
-</tr>
-<tr>
-<td>a2</td>
-<td>2</td>
-<td>585</td>
-<td>585</td>
-<td>522</td>
-<td>600.56</td>
-<td>588</td>
-</tr>
-<tr>
-<td>a3</td>
-<td>16</td>
-<td>617</td>
-<td>548</td>
-<td>677</td>
-<td>635.68</td>
-<td>563</td>
-</tr>
-<tr>
-<td>a4</td>
-<td>7</td>
-<td>647</td>
-<td>564</td>
-<td>765</td>
-<td>655.63</td>
-<td>586</td>
-</tr>
-<tr>
-<td>a5</td>
-<td>12</td>
-<td>596</td>
-<td>478</td>
-<td>656</td>
-<td>635.3</td>
-<td>586</td>
-</tr>
-<tr>
-<td>a6</td>
-<td>7</td>
-<td>636</td>
-<td>618</td>
-<td>595</td>
-<td>630</td>
-<td>572</td>
-</tr>
-<tr>
-<td>a7</td>
-<td>22</td>
-<td>714</td>
-<td>572</td>
-<td>842</td>
-<td>644.28</td>
-<td>563</td>
-</tr>
-<tr>
-<td>a8</td>
-<td>23</td>
-<td>638</td>
-<td>495</td>
-<td>720</td>
-<td>628.79</td>
-<td>563</td>
-</tr>
-<tr>
-<td>a9</td>
-<td>3</td>
-<td>636</td>
-<td>618</td>
-<td>595</td>
-<td>426</td>
-<td>526</td>
-</tr>
-<tr>
-<td>a10</td>
-<td>3</td>
-<td>557</td>
-<td>562</td>
-<td>526</td>
-<td>589</td>
-<td>535</td>
-</tr>
-</tbody>
+  <thead>
+      <tr>
+          <th>no</th>
+          <th>week</th>
+          <th>scoreA</th>
+          <th>scoreB</th>
+          <th>scoreC</th>
+          <th>scoreD</th>
+          <th>scoreE</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>a1</td>
+          <td>9</td>
+          <td>617</td>
+          <td>481</td>
+          <td>773</td>
+          <td>671.68</td>
+          <td>561</td>
+      </tr>
+      <tr>
+          <td>a2</td>
+          <td>2</td>
+          <td>585</td>
+          <td>585</td>
+          <td>522</td>
+          <td>600.56</td>
+          <td>588</td>
+      </tr>
+      <tr>
+          <td>a3</td>
+          <td>16</td>
+          <td>617</td>
+          <td>548</td>
+          <td>677</td>
+          <td>635.68</td>
+          <td>563</td>
+      </tr>
+      <tr>
+          <td>a4</td>
+          <td>7</td>
+          <td>647</td>
+          <td>564</td>
+          <td>765</td>
+          <td>655.63</td>
+          <td>586</td>
+      </tr>
+      <tr>
+          <td>a5</td>
+          <td>12</td>
+          <td>596</td>
+          <td>478</td>
+          <td>656</td>
+          <td>635.3</td>
+          <td>586</td>
+      </tr>
+      <tr>
+          <td>a6</td>
+          <td>7</td>
+          <td>636</td>
+          <td>618</td>
+          <td>595</td>
+          <td>630</td>
+          <td>572</td>
+      </tr>
+      <tr>
+          <td>a7</td>
+          <td>22</td>
+          <td>714</td>
+          <td>572</td>
+          <td>842</td>
+          <td>644.28</td>
+          <td>563</td>
+      </tr>
+      <tr>
+          <td>a8</td>
+          <td>23</td>
+          <td>638</td>
+          <td>495</td>
+          <td>720</td>
+          <td>628.79</td>
+          <td>563</td>
+      </tr>
+      <tr>
+          <td>a9</td>
+          <td>3</td>
+          <td>636</td>
+          <td>618</td>
+          <td>595</td>
+          <td>426</td>
+          <td>526</td>
+      </tr>
+      <tr>
+          <td>a10</td>
+          <td>3</td>
+          <td>557</td>
+          <td>562</td>
+          <td>526</td>
+          <td>589</td>
+          <td>535</td>
+      </tr>
+  </tbody>
 </table>
 <p>一行表示该用户对应的各种模型分数，scoreA&hellip;scoreE</p>
 <p>其中， <code>week</code> 表示第几周，这里以2021年第一周（<code>[2021-01-04,2021-01-10]</code>）的数据作为基准，即 <code>excepted</code></p>
@@ -403,7 +427,7 @@
 </ul>
 <p>整体思路还是跟着 PSI 的计算公式走，按照某种方式（等频 / 等距）将基准的数据分成 n 箱子，基于基准数据的断点（Breakpoint Value）统计实际占比（$Actual$）</p>
 <p>为了方便计算，先进行 <a href="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/" rel="">列转行</a></p>
-<h3 id="1-列转行hahahugoshortcodes5hbhb"><a href="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/" rel="">1. 列转行</a></h3>
+<h3 id="1-列转行"><a href="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/" rel="">1. 列转行</a></h3>
 <p>将<code>score</code>表进行列转行，变为<code>key-value</code> 键值对的形式</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -427,12 +451,12 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">drop</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="n">score_value_weekly</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">score_value_weekly</span><span class="w"> </span><span class="k">as</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">select</span><span class="w">  </span><span class="k">no</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">score_value_weekly</span><span class="w"> </span><span class="k">as</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">select</span><span class="w">  </span><span class="k">no</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">week</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">score_value</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">from</span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">from</span><span class="p">(</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">select</span><span class="w">  </span><span class="k">no</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="n">week</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="n">score</span><span class="w">
@@ -440,9 +464,9 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">from</span><span class="w">    </span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">lateral</span><span class="w"> </span><span class="k">view</span><span class="w"> </span><span class="n">explode</span><span class="p">(</span><span class="k">map</span><span class="p">(</span><span class="s1">&#39;scoreA&#39;</span><span class="p">,</span><span class="n">scoreA</span><span class="p">,</span><span class="s1">&#39;scoreB&#39;</span><span class="p">,</span><span class="n">scoreB</span><span class="p">,</span><span class="s1">&#39;scoreC&#39;</span><span class="p">,</span><span class="n">scoreC</span><span class="p">,</span><span class="s1">&#39;scoreD&#39;</span><span class="p">,</span><span class="n">scoreD</span><span class="p">,</span><span class="s1">&#39;scoreE&#39;</span><span class="p">,</span><span class="n">scoreE</span><span class="p">))</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">score</span><span class="p">,</span><span class="n">score_value</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">where</span><span class="w">   </span><span class="n">score_value</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">where</span><span class="w">   </span><span class="n">score_value</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">and</span><span class="w"> </span><span class="n">score_value</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;null&#39;</span><span class="p">,</span><span class="s1">&#39;NULL&#39;</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">;</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="2-基于基准数据统计各箱nums">2. 基于基准数据统计各箱nums</h3>
@@ -498,12 +522,12 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">drop</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="n">score_group_nums_weekly</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">score_group_nums_weekly</span><span class="w"> </span><span class="k">as</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">score_group_nums_weekly</span><span class="w"> </span><span class="k">as</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">week</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">score_group</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="k">count</span><span class="p">(</span><span class="k">no</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">nums</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">from</span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">from</span><span class="p">(</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">select</span><span class="w">  </span><span class="n">a</span><span class="p">.</span><span class="o">*</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="k">case</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">score_value</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">score_array</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s1">&#39;r1&#39;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                  </span><span class="k">when</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">score_value</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">score_array</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s1">&#39;r2&#39;</span><span class="w">
@@ -518,16 +542,16 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">from</span><span class="w">    </span><span class="n">score_value_weekly</span><span class="w"> </span><span class="n">a</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">(</span><span class="c1">-- 2. 等频分箱
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">        </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,</span><span class="n">percentile_approx</span><span class="p">(</span><span class="n">score_value</span><span class="p">,</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">.</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">.</span><span class="mi">4</span><span class="p">,</span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span><span class="mi">0</span><span class="p">.</span><span class="mi">6</span><span class="p">,</span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">,</span><span class="mi">0</span><span class="p">.</span><span class="mi">9</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="mi">99999</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">score_array</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">from</span><span class="w">    </span><span class="n">score_value_weekly</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">where</span><span class="w">   </span><span class="n">week</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">	</span><span class="c1">-- 以第一周为基准
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">        </span><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="n">r</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">on</span><span class="w">  </span><span class="n">a</span><span class="p">.</span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">;</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="等距分箱">等距分箱</h4>
@@ -593,13 +617,13 @@
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="c1">-- 10个箱子
 </span></span></span><span class="line"><span class="cl"><span class="c1">-- -- 统计各箱nums
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">drop</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="n">score_group_nums_weekly</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">score_group_nums_weekly</span><span class="w"> </span><span class="k">as</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">drop</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="n">score_group_nums_weekly</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">score_group_nums_weekly</span><span class="w"> </span><span class="k">as</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">week</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">n</span><span class="w">                                                                                                 </span><span class="k">as</span><span class="w"> </span><span class="n">score_group</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="k">count</span><span class="p">(</span><span class="k">no</span><span class="p">)</span><span class="w">                                                                                         </span><span class="k">as</span><span class="w"> </span><span class="n">nums</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">from</span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">from</span><span class="p">(</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">select</span><span class="w">  </span><span class="n">a</span><span class="p">.</span><span class="o">*</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="n">r</span><span class="p">.</span><span class="n">n</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="k">case</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">score_value</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">range_down</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">score_value</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">range_up</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s1">&#39;Y&#39;</span><span class="w">
@@ -607,7 +631,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">from</span><span class="w">    </span><span class="n">score_value_weekly</span><span class="w"> </span><span class="n">a</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">(</span><span class="c1">-- 基准月各分数间隔
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">        </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,</span><span class="n">n</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,</span><span class="n">min_score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,</span><span class="n">max_score</span><span class="w">
@@ -616,7 +640,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">from</span><span class="p">(</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">select</span><span class="w">  </span><span class="n">a</span><span class="p">.</span><span class="o">*</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="c1">-- 10 箱
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">                    </span><span class="p">,</span><span class="k">case</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">score_value</span><span class="o">=</span><span class="n">b</span><span class="p">.</span><span class="n">min_score</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="p">,</span><span class="k">case</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">score_value</span><span class="o">=</span><span class="n">b</span><span class="p">.</span><span class="n">min_score</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                        </span><span class="k">else</span><span class="w"> </span><span class="n">ceil</span><span class="p">(</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">score_value</span><span class="o">-</span><span class="n">b</span><span class="p">.</span><span class="n">min_score</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">max_score</span><span class="o">-</span><span class="n">b</span><span class="p">.</span><span class="n">min_score</span><span class="p">))</span><span class="w"> </span><span class="k">end</span><span class="w">        </span><span class="k">as</span><span class="w"> </span><span class="n">n</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="p">,</span><span class="n">b</span><span class="p">.</span><span class="n">min_score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="p">,</span><span class="n">b</span><span class="p">.</span><span class="n">max_score</span><span class="w">
@@ -632,7 +656,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">                        </span><span class="p">,</span><span class="k">min</span><span class="p">(</span><span class="n">score_value</span><span class="p">)</span><span class="w">                                                                   </span><span class="k">as</span><span class="w"> </span><span class="n">min_score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                        </span><span class="p">,</span><span class="k">max</span><span class="p">(</span><span class="n">score_value</span><span class="p">)</span><span class="w">                                                                   </span><span class="k">as</span><span class="w"> </span><span class="n">max_score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                        </span><span class="c1">-- 10 个箱子
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">                        </span><span class="p">,(</span><span class="w"> </span><span class="p">(</span><span class="k">max</span><span class="p">(</span><span class="n">score_value</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">min</span><span class="p">(</span><span class="n">score_value</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">)</span><span class="w">                                     </span><span class="k">as</span><span class="w"> </span><span class="n">step</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                        </span><span class="p">,(</span><span class="w"> </span><span class="p">(</span><span class="k">max</span><span class="p">(</span><span class="n">score_value</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">min</span><span class="p">(</span><span class="n">score_value</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">)</span><span class="w">                                     </span><span class="k">as</span><span class="w"> </span><span class="n">step</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="k">from</span><span class="w">    </span><span class="n">score_value_weekly</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="k">where</span><span class="w">   </span><span class="n">week</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="w">
@@ -643,9 +667,9 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="n">r</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">on</span><span class="w">  </span><span class="n">a</span><span class="p">.</span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">where</span><span class="w">   </span><span class="n">is_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Y&#39;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">where</span><span class="w">   </span><span class="n">is_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Y&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">;</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="3-计算psi">3. 计算PSI</h3>
@@ -712,11 +736,11 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">drop</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="n">score_stability_result_weekly</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">score_stability_result_weekly</span><span class="w"> </span><span class="k">as</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">select</span><span class="w">  </span><span class="n">a</span><span class="p">.</span><span class="o">*</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">score_stability_result_weekly</span><span class="w"> </span><span class="k">as</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">select</span><span class="w">  </span><span class="n">a</span><span class="p">.</span><span class="o">*</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">b</span><span class="p">.</span><span class="n">psi</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">from</span><span class="p">(</span><span class="c1">-- 各箱nums
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">    </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">from</span><span class="p">(</span><span class="c1">-- 各箱nums
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="n">week</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="n">score_group_value</span><span class="p">[</span><span class="s2">&#34;r1&#34;</span><span class="p">]</span><span class="w">  </span><span class="k">as</span><span class="w"> </span><span class="n">r1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="n">score_group_value</span><span class="p">[</span><span class="s2">&#34;r2&#34;</span><span class="p">]</span><span class="w">  </span><span class="k">as</span><span class="w"> </span><span class="n">r2</span><span class="w">
@@ -729,20 +753,20 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="n">score_group_value</span><span class="p">[</span><span class="s2">&#34;r9&#34;</span><span class="p">]</span><span class="w">  </span><span class="k">as</span><span class="w"> </span><span class="n">r9</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="n">score_group_value</span><span class="p">[</span><span class="s2">&#34;r10&#34;</span><span class="p">]</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">r10</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">from</span><span class="p">(</span><span class="c1">-- 行转列
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">        </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,</span><span class="n">week</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,</span><span class="n">str_to_map</span><span class="p">(</span><span class="n">concat_ws</span><span class="p">(</span><span class="s1">&#39;,&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">collect_set</span><span class="p">(</span><span class="n">concat_ws</span><span class="p">(</span><span class="s1">&#39;:&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">score_group</span><span class="p">,</span><span class="w"> </span><span class="n">nums</span><span class="p">))))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">score_group_value</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">from</span><span class="w">    </span><span class="n">score_group_nums_weekly</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="n">a</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">(</span><span class="c1">-- psi
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">    </span><span class="k">select</span><span class="w">  </span><span class="n">f</span><span class="p">.</span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">select</span><span class="w">  </span><span class="n">f</span><span class="p">.</span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="n">f</span><span class="p">.</span><span class="n">week</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="k">sum</span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">act_rate</span><span class="o">-</span><span class="n">b</span><span class="p">.</span><span class="n">exp_rate</span><span class="p">)</span><span class="o">*</span><span class="n">log</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">act_rate</span><span class="o">/</span><span class="n">b</span><span class="p">.</span><span class="n">exp_rate</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">psi</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">from</span><span class="p">(</span><span class="c1">-- Actual
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">        </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,</span><span class="n">week</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,</span><span class="n">score_group</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,(</span><span class="w"> </span><span class="n">nums</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span><span class="w"> </span><span class="n">over</span><span class="p">(</span><span class="n">partition</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">score</span><span class="p">,</span><span class="n">week</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">act_rate</span><span class="w">
@@ -751,7 +775,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="n">f</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">(</span><span class="c1">-- Excepted
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">        </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,</span><span class="n">week</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,</span><span class="n">score_group</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="p">,(</span><span class="w"> </span><span class="n">nums</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span><span class="w"> </span><span class="n">over</span><span class="p">(</span><span class="n">partition</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">score</span><span class="p">,</span><span class="n">week</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">exp_rate</span><span class="w">
@@ -764,9 +788,9 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">and</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">score_group</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;null&#39;</span><span class="p">,</span><span class="s1">&#39;NULL&#39;</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="n">b</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">on</span><span class="w">  </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">on</span><span class="w">  </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">and</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">week</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">week</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">;</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="可视化">可视化</h2>
@@ -853,19 +877,47 @@
                         </span></div>
         </div><div class="post-info-share">
             <span><a href="#" onclick="return false;" title="Share on Twitter" data-sharer="twitter" data-url="https://unclehuzi.github.io/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/" data-title="SQL计算多个模型分的PSI" data-hashtags="Model,SQL,Python"><i class="fa-brands fa-square-x-twitter fa-fw"></i></a><a href="#" onclick="return false;" title="Share on Facebook" data-sharer="facebook" data-url="https://unclehuzi.github.io/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/" data-hashtag="Model"><i class="fa-brands fa-facebook-square fa-fw"></i></a><a href="#" onclick="return false;" title="Share on Linkedin" data-sharer="linkedin" data-url="https://unclehuzi.github.io/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/"><i class="fa-brands fa-linkedin fa-fw"></i></a><a href="#" onclick="return false;" title="Share on Reddit" data-sharer="reddit" data-url="https://unclehuzi.github.io/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/"><i class="fa-brands fa-reddit fa-fw"></i></a><a href="#" onclick="return false;" title="Share on 微博" data-sharer="weibo" data-url="https://unclehuzi.github.io/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/" data-title="SQL计算多个模型分的PSI"><i class="fa-brands fa-weibo fa-fw"></i></a><a href="#" onclick="return false;" title="Share on Trello" data-sharer="trello" data-url="https://unclehuzi.github.io/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/" data-title="SQL计算多个模型分的PSI" data-description=""><i class="fa-brands fa-trello fa-fw"></i></a></span>
-        </div></div><div class="post-nav"><a href="/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/" class="prev" rel="prev" title="行转列、列转行"><i class="fa-solid fa-angle-left fa-fw"></i>Previous Post</a>
+        </div></div><div class="related-content">
+            <h3 class="related-title">See Also</h3>
+            <div class="related-posts"><a class="related-post" href="/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/"><div class="related-post-image">
+                                <img src="/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/featured-image_hu_e75d7493774c4328.jpg" alt="行转列、列转行" loading="lazy">
+                            </div><div class="related-post-content">
+                            <span class="related-post-title">行转列、列转行</span>
+                        </div>
+                    </a><a class="related-post" href="/2021/06/20210607-%E5%8F%AF%E8%A7%86%E5%8C%96-%E5%85%B3%E7%B3%BB%E5%9B%BE/"><div class="related-post-image">
+                                <img src="/2021/06/20210607-%E5%8F%AF%E8%A7%86%E5%8C%96-%E5%85%B3%E7%B3%BB%E5%9B%BE/featured-image_hu_ef23361d588d6d5d.jpg" alt="pyecharts-关系图" loading="lazy">
+                            </div><div class="related-post-content">
+                            <span class="related-post-title">pyecharts-关系图</span>
+                        </div>
+                    </a><a class="related-post" href="/2021/05/hql-%E6%97%A5%E6%9C%9F%E5%87%BD%E6%95%B0/"><div class="related-post-image">
+                                <img src="/2021/05/hql-%E6%97%A5%E6%9C%9F%E5%87%BD%E6%95%B0/featured-image_hu_3a0603a1af11783.jpg" alt="Spark, Hive QL-日期函数汇总" loading="lazy">
+                            </div><div class="related-post-content">
+                            <span class="related-post-title">Spark, Hive QL-日期函数汇总</span>
+                        </div>
+                    </a><a class="related-post" href="/2021/05/hql-%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0-positionalfunctions/"><div class="related-post-image">
+                                <img src="/2021/05/hql-%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0-positionalfunctions/featured-image_hu_60d471d8d1cafa82.jpg" alt="窗口函数-Positional Functions" loading="lazy">
+                            </div><div class="related-post-content">
+                            <span class="related-post-title">窗口函数-Positional Functions</span>
+                        </div>
+                    </a><a class="related-post" href="/2021/04/hql-%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0-%E7%AA%97%E5%8F%A3/"><div class="related-post-image">
+                                <img src="/2021/04/hql-%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0-%E7%AA%97%E5%8F%A3/featured-image_hu_f6538619e5e3304e.jpg" alt="窗口函数的“窗口”" loading="lazy">
+                            </div><div class="related-post-content">
+                            <span class="related-post-title">窗口函数的“窗口”</span>
+                        </div>
+                    </a></div>
+        </div><div class="post-nav"><a href="/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/" class="prev" rel="prev" title="行转列、列转行"><i class="fa-solid fa-angle-left fa-fw"></i>Previous Post</a>
             <a href="/2021/07/20210708-sql%E8%AE%A1%E7%AE%97iv/" class="next" rel="next" title="SQL计算多个变量的IV">Next Post<i class="fa-solid fa-angle-right fa-fw"></i></a></div></div>
 </div><div id="comments" class="single-card"><div id="utterances"></div><noscript>
                 Please enable JavaScript to view the comments powered by <a href="https://utteranc.es/">Utterances</a>.
             </noscript></div></article></div>
             </main>
-            <footer class="footer"><div class="footer-container"><div class="footer-line"><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span> • <span id="busuanzi_container_site_uv">访客数<span id="busuanzi_value_site_uv"></span>人</span></div><div class="footer-line">Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.112.4">Hugo</a> | Theme - <a href="https://github.com/khusika/FeelIt" target="_blank" rel="noopener noreffer" title="FeelIt 1.0.2"><i class="fa-solid fa-hand-holding-heart fa-fw"></i> FeelIt</a>
-        </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright fa-fw"></i><span itemprop="copyrightYear">2020 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://www.linkedin.com/in/unclehuzi/">胡子叔叔</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
+            <footer class="footer"><div class="footer-container"><div class="footer-line"><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span> • <span id="busuanzi_container_site_uv">访客数<span id="busuanzi_value_site_uv"></span>人</span></div><div class="footer-line">Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.160.0 (652fc5acddf94e0501f778e196a8b630566b39ad)">Hugo</a> | Theme - <a href="https://github.com/khusika/FeelIt" target="_blank" rel="noopener noreffer" title="FeelIt 1.0.3"><i class="fa-solid fa-hand-holding-heart fa-fw"></i> FeelIt</a>
+        </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright fa-fw"></i><span itemprop="copyrightYear">2020 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/"></a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
 </div>
 <script>
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker
-        .register('/sw.min.js?version=1.0.1', { scope: '/' })
+        .register('/sw.min.js?version=1.0.3-1795767374', { scope: '/' })
         .then(() => {
             console.info('胡子叔叔的小站\u00A0Service Worker Registered');
         }, err => console.error('胡子叔叔的小站\u00A0Service Worker registration failed: ', err));
@@ -876,12 +928,11 @@ if ('serviceWorker' in navigator) {
             console.info('胡子叔叔的小站\u00A0Service Worker Ready');
         });
 }
-</script>
-</footer>
+</script></footer>
         </div>
 
         <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="Back to Top">
                 <i class="fa-solid fa-chevron-up fa-fw"></i>
             </a><a href="#" id="view-comments" class="fixed-button" title="View Comments">
                 <i class="fa-solid fa-comment-alt fa-fw"></i>
-            </a></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.7.2/animate.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery.js@1.4.1-beta.0/dist/css/lightgallery.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/copy-tex.min.css"><script src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.0/dist/autocomplete.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/twemoji@13.1.0/dist/twemoji.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lightgallery.js@1.4.1-beta.0/dist/js/lightgallery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lg-thumbnail.js@1.2.0/dist/lg-thumbnail.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lg-zoom.js@1.3.0/dist/lg-zoom.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.8/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.4.1/sharer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/auto-render.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/copy-tex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/mhchem.min.js"></script><script>window.config={"code":{"copyTitle":"Copy to clipboard","maxShownLines":66},"comment":{"utterances":{"darkTheme":"github-dark","issueTerm":"pathname","label":"","lightTheme":"github-light","repo":"unclehuzi/unclehuzi.github.io"}},"lightGallery":{"actualSize":false,"exThumbImage":"data-thumbnail","hideBarsDelay":2000,"selector":".lightgallery","speed":400,"thumbContHeight":80,"thumbWidth":80,"thumbnail":true},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"search":{"highlightTag":"em","lunrIndexURL":"/index.json","maxResultLength":10,"noResultsFound":"No results found","snippetLength":30,"type":"lunr"},"twemoji":true};</script><script src="/js/theme.min.js"></script></body></html>
+            </a></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.7.2/animate.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery.js@1.4.1-beta.0/dist/css/lightgallery.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/copy-tex.min.css"><script src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.0/dist/autocomplete.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lightgallery.js@1.4.1-beta.0/dist/js/lightgallery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lg-thumbnail.js@1.2.0/dist/lg-thumbnail.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lg-zoom.js@1.3.0/dist/lg-zoom.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.8/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.4.1/sharer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/auto-render.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/copy-tex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/mhchem.min.js"></script><script>window.config={"code":{"copyTitle":"Copy to clipboard","maxShownLines":66},"comment":{"utterances":{"darkTheme":"github-dark","issueTerm":"pathname","label":"","lightTheme":"github-light","repo":"unclehuzi/unclehuzi.github.io"}},"lightGallery":{"actualSize":false,"exThumbImage":"data-thumbnail","hideBarsDelay":2000,"selector":".lightgallery","speed":400,"thumbContHeight":80,"thumbWidth":80,"thumbnail":true},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"search":{"highlightTag":"em","lunrIndexURL":"/index.json","maxResultLength":10,"noResultsFound":"No results found","snippetLength":30,"type":"lunr"},"twemoji":true};</script><script src="/js/theme.min.js"></script></body></html>

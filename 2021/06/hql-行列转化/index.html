@@ -4,17 +4,23 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title>行转列、列转行 - 胡子叔叔的小站</title><meta name="description" content="个人学习记录"><meta property="og:title" content="行转列、列转行" />
-<meta property="og:description" content="SQL, Python 中解决行转列、列转行的问题" />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/" /><meta property="og:image" content="https://unclehuzi.github.io/" /><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2021-06-15T17:10:31+08:00" />
-<meta property="article:modified_time" content="2021-06-15T17:10:31+08:00" />
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://unclehuzi.github.io/"/>
+        <title>行转列、列转行 - 胡子叔叔的小站</title><meta name="description" content="个人学习记录"><meta property="og:url" content="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/">
+  <meta property="og:site_name" content="胡子叔叔的小站">
+  <meta property="og:title" content="行转列、列转行">
+  <meta property="og:description" content="SQL, Python 中解决行转列、列转行的问题">
+  <meta property="og:locale" content="en">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2021-06-15T17:10:31+08:00">
+    <meta property="article:modified_time" content="2021-06-15T17:10:31+08:00">
+    <meta property="article:tag" content="SQL">
+    <meta property="article:tag" content="Python">
+    <meta property="og:image" content="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/featured-image_hu_1ecd50d87b7c875c.jpg">
 
-<meta name="twitter:title" content="行转列、列转行"/>
-<meta name="twitter:description" content="SQL, Python 中解决行转列、列转行的问题"/>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/featured-image_hu_1ecd50d87b7c875c.jpg">
+  <meta name="twitter:title" content="行转列、列转行">
+  <meta name="twitter:description" content="SQL, Python 中解决行转列、列转行的问题">
 <meta name="application-name" content="胡子叔叔的小站">
 <meta name="apple-mobile-web-app-title" content="胡子叔叔的小站"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -55,7 +61,17 @@
         title="https://s2.loli.net/2022/05/28/gVFfRHDzYneST3J.png" />胡子叔叔的小站</a>
         </div>
         <div class="menu">
-            <div class="menu-inner"><a class="menu-item" href="/posts/"> 文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/about/"> About </a><a class="menu-item" href="https://github.com/unclehuzi/unclehuzi.github.io" title="GitHub" rel="noopener noreffer" target="_blank"><i class='fab fa-github fa-fw'></i>  </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+            <div class="menu-inner"><a class="menu-item" href="/posts/">
+                            文章
+                        </a><a class="menu-item" href="/tags/">
+                            标签
+                        </a><a class="menu-item" href="/categories/">
+                            分类
+                        </a><a class="menu-item" href="/about/">
+                            About
+                        </a><a class="menu-item" href="https://github.com/unclehuzi/unclehuzi.github.io" title="GitHub" rel="noopener noreffer" target="_blank">
+                            <i class='fab fa-github fa-fw'></i>
+                        </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
                         <input type="text" placeholder="Search titles or contents..." id="search-input-desktop">
                         <a href="#" class="search-button search-toggle" id="search-toggle-desktop" title="Search">
                             <i class="fa-solid fa-search fa-fw"></i>
@@ -66,7 +82,7 @@
                         <span class="search-button search-loading" id="search-loading-desktop">
                             <i class="fa-solid fa-spinner fa-fw fa-spin"></i>
                         </span>
-                    </span><a class="menu-item" href="/index.xml" title="RSS"><i class="fa-solid fa-rss fa-fw" title="RSS"></i> </a><a href="#" onclick="return false;" class="menu-item theme-switch" title="Switch Theme">
+                    </span><a href="#" onclick="return false;" class="menu-item theme-switch" title="Switch Theme">
                     <i class="fa-solid fa-adjust fa-fw"></i>
                 </a>
             </div>
@@ -105,8 +121,7 @@
                     <a href="#" class="search-cancel" id="search-cancel-mobile">
                         Cancel
                     </a>
-                </div><a class="menu-item" href="/posts/" title="">文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/about/" title="">About</a><a class="menu-item" href="https://github.com/unclehuzi/unclehuzi.github.io" title="GitHub" rel="noopener noreffer" target="_blank"><i class='fab fa-github fa-fw'></i></a><div class="menu-item"><a href="/index.xml" title="RSS"><i class="fa-solid fa-rss fa-fw" title="RSS"></i> </a>
-                <span>&nbsp;|&nbsp;</span><a href="#" onclick="return false;" class="theme-switch" title="Switch Theme">
+                </div><a class="menu-item" href="/posts/" title="">文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/about/" title="">About</a><a class="menu-item" href="https://github.com/unclehuzi/unclehuzi.github.io" title="GitHub" rel="noopener noreffer" target="_blank"><i class='fab fa-github fa-fw'></i></a><div class="menu-item"><a href="#" onclick="return false;" class="theme-switch" title="Switch Theme">
                     <i class="fa-solid fa-adjust fa-fw"></i>
                 </a>
             </div></div>
@@ -128,7 +143,15 @@
         data-sizes="auto"
         alt="/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/featured-image.jpg"
         title="/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/featured-image.jpg" /></div><div class="single-card" data-image="true"><h2 class="single-title animated flipInX">行转列、列转行</h2><h2 class="single-subtitle">SQL, Python实现</h2><div class="post-meta">
-                <div class="post-meta-line"><span class="post-author"><a href="https://www.linkedin.com/in/unclehuzi/" title="Author" target="_blank" rel="noopener noreffer author" class="author"><i class="fa-solid fa-user-circle fa-fw"></i>胡子叔叔</a></span>&nbsp;<span class="post-category">published in <a href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-regular fa-folder fa-fw"></i>数据分析</a></span></div>
+                <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><img
+        class="lazyload avatar"
+        src="/svg/loading.min.svg"
+        data-src="https://unclehuzi.github.io/images/avatar.png"
+        data-srcset="https://unclehuzi.github.io/images/avatar.png, https://unclehuzi.github.io/images/avatar.png 1.5x, https://unclehuzi.github.io/images/avatar.png 2x"
+        data-sizes="auto"
+        alt="https://unclehuzi.github.io/images/avatar.png"
+        title="https://unclehuzi.github.io/images/avatar.png" /><span class="post-author-name">胡子叔叔&nbsp;</span>
+                            </a></span><span class="post-category">published in <a href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-regular fa-folder fa-fw"></i>数据分析</a></span></div>
                 <div class="post-meta-line"><span><i class="fa-regular fa-calendar-alt fa-fw"></i>&nbsp;<time datetime="2021-06-15">2021-06-15</time></span>&nbsp;<span><i class="fa-solid fa-pencil-alt fa-fw"></i>&nbsp;176 words</span>&nbsp;
                     <span><i class="fa-regular fa-clock fa-fw"></i>&nbsp;One minute</span>&nbsp;</div>
             </div>
@@ -146,7 +169,7 @@
         <li><a href="#python">Python</a>
           <ul>
             <li><a href="#构造数据">构造数据</a></li>
-            <li><a href="#pivothttpspandaspydataorgdocsreferenceapipandasdataframepivothtml-函数"><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html">pivot()</a> 函数</a></li>
+            <li><a href="#pivot-函数">pivot() 函数</a></li>
           </ul>
         </li>
       </ul>
@@ -157,7 +180,7 @@
         <li><a href="#python-1">Python</a>
           <ul>
             <li><a href="#构造数据-1">构造数据</a></li>
-            <li><a href="#stackhttpspandaspydataorgdocsreferenceapipandasdataframestackhtml函数"><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.stack.html">stack()</a>函数</a></li>
+            <li><a href="#stack函数">stack()函数</a></li>
           </ul>
         </li>
       </ul>
@@ -223,7 +246,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">score_group_value</span><span class="p">[</span><span class="s2">&#34;r1&#34;</span><span class="p">]</span><span class="w">  </span><span class="k">as</span><span class="w"> </span><span class="n">r1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">score_group_value</span><span class="p">[</span><span class="s2">&#34;r2&#34;</span><span class="p">]</span><span class="w">  </span><span class="k">as</span><span class="w"> </span><span class="n">r2</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">score_group_value</span><span class="p">[</span><span class="s2">&#34;r3&#34;</span><span class="p">]</span><span class="w">  </span><span class="k">as</span><span class="w"> </span><span class="n">r3</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">from</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">from</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">(</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">select</span><span class="w">  </span><span class="n">score</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">,</span><span class="n">ym</span><span class="w">
@@ -261,7 +284,7 @@
         data-sizes="auto"
         alt="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20210615202957219.png"
         title="image-20210615202957219" /></p>
-<h4 id="pivothttpspandaspydataorgdocsreferenceapipandasdataframepivothtml-函数"><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html" target="_blank" rel="noopener noreffer">pivot()</a> 函数</h4>
+<h4 id="pivot-函数"><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html" target="_blank" rel="noopener noreffer">pivot()</a> 函数</h4>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -307,8 +330,8 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">ym</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">range_label</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">,</span><span class="n">nums</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">from</span><span class="w">    </span><span class="n">score</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">lateral</span><span class="w"> </span><span class="k">view</span><span class="w"> </span><span class="k">outer</span><span class="w"> </span><span class="n">explode</span><span class="p">(</span><span class="k">map</span><span class="p">(</span><span class="s1">&#39;r1&#39;</span><span class="p">,</span><span class="n">r1</span><span class="p">,</span><span class="s1">&#39;r2&#39;</span><span class="p">,</span><span class="n">r2</span><span class="p">,</span><span class="s1">&#39;r3&#39;</span><span class="p">,</span><span class="n">r3</span><span class="p">))</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">range_label</span><span class="p">,</span><span class="n">nums</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">from</span><span class="w">    </span><span class="n">score</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">lateral</span><span class="w"> </span><span class="k">view</span><span class="w"> </span><span class="k">outer</span><span class="w"> </span><span class="n">explode</span><span class="p">(</span><span class="k">map</span><span class="p">(</span><span class="s1">&#39;r1&#39;</span><span class="p">,</span><span class="n">r1</span><span class="p">,</span><span class="s1">&#39;r2&#39;</span><span class="p">,</span><span class="n">r2</span><span class="p">,</span><span class="s1">&#39;r3&#39;</span><span class="p">,</span><span class="n">r3</span><span class="p">))</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">range_label</span><span class="p">,</span><span class="n">nums</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p><code>map</code> 之后，结合 <code>lateral view explode</code><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> 实现列转行的问题</p>
@@ -342,7 +365,7 @@
         data-sizes="auto"
         alt="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20210615203711372.png"
         title="image-20210615203711372" /></p>
-<h4 id="stackhttpspandaspydataorgdocsreferenceapipandasdataframestackhtml函数"><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.stack.html" target="_blank" rel="noopener noreffer">stack()</a>函数</h4>
+<h4 id="stack函数"><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.stack.html" target="_blank" rel="noopener noreffer">stack()</a>函数</h4>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -381,19 +404,47 @@
                         </span></div>
         </div><div class="post-info-share">
             <span><a href="#" onclick="return false;" title="Share on Twitter" data-sharer="twitter" data-url="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/" data-title="行转列、列转行" data-hashtags="SQL,Python"><i class="fa-brands fa-square-x-twitter fa-fw"></i></a><a href="#" onclick="return false;" title="Share on Facebook" data-sharer="facebook" data-url="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/" data-hashtag="SQL"><i class="fa-brands fa-facebook-square fa-fw"></i></a><a href="#" onclick="return false;" title="Share on Linkedin" data-sharer="linkedin" data-url="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/"><i class="fa-brands fa-linkedin fa-fw"></i></a><a href="#" onclick="return false;" title="Share on Reddit" data-sharer="reddit" data-url="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/"><i class="fa-brands fa-reddit fa-fw"></i></a><a href="#" onclick="return false;" title="Share on 微博" data-sharer="weibo" data-url="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/" data-title="行转列、列转行"><i class="fa-brands fa-weibo fa-fw"></i></a><a href="#" onclick="return false;" title="Share on Trello" data-sharer="trello" data-url="https://unclehuzi.github.io/2021/06/hql-%E8%A1%8C%E5%88%97%E8%BD%AC%E5%8C%96/" data-title="行转列、列转行" data-description=""><i class="fa-brands fa-trello fa-fw"></i></a></span>
-        </div></div><div class="post-nav"><a href="/2021/06/20210607-%E5%8F%AF%E8%A7%86%E5%8C%96-%E5%85%B3%E7%B3%BB%E5%9B%BE/" class="prev" rel="prev" title="pyecharts-关系图"><i class="fa-solid fa-angle-left fa-fw"></i>Previous Post</a>
+        </div></div><div class="related-content">
+            <h3 class="related-title">See Also</h3>
+            <div class="related-posts"><a class="related-post" href="/2021/06/20210607-%E5%8F%AF%E8%A7%86%E5%8C%96-%E5%85%B3%E7%B3%BB%E5%9B%BE/"><div class="related-post-image">
+                                <img src="/2021/06/20210607-%E5%8F%AF%E8%A7%86%E5%8C%96-%E5%85%B3%E7%B3%BB%E5%9B%BE/featured-image_hu_ef23361d588d6d5d.jpg" alt="pyecharts-关系图" loading="lazy">
+                            </div><div class="related-post-content">
+                            <span class="related-post-title">pyecharts-关系图</span>
+                        </div>
+                    </a><a class="related-post" href="/2021/05/hql-%E6%97%A5%E6%9C%9F%E5%87%BD%E6%95%B0/"><div class="related-post-image">
+                                <img src="/2021/05/hql-%E6%97%A5%E6%9C%9F%E5%87%BD%E6%95%B0/featured-image_hu_3a0603a1af11783.jpg" alt="Spark, Hive QL-日期函数汇总" loading="lazy">
+                            </div><div class="related-post-content">
+                            <span class="related-post-title">Spark, Hive QL-日期函数汇总</span>
+                        </div>
+                    </a><a class="related-post" href="/2021/05/hql-%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0-positionalfunctions/"><div class="related-post-image">
+                                <img src="/2021/05/hql-%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0-positionalfunctions/featured-image_hu_60d471d8d1cafa82.jpg" alt="窗口函数-Positional Functions" loading="lazy">
+                            </div><div class="related-post-content">
+                            <span class="related-post-title">窗口函数-Positional Functions</span>
+                        </div>
+                    </a><a class="related-post" href="/2021/04/hql-%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0-%E7%AA%97%E5%8F%A3/"><div class="related-post-image">
+                                <img src="/2021/04/hql-%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0-%E7%AA%97%E5%8F%A3/featured-image_hu_f6538619e5e3304e.jpg" alt="窗口函数的“窗口”" loading="lazy">
+                            </div><div class="related-post-content">
+                            <span class="related-post-title">窗口函数的“窗口”</span>
+                        </div>
+                    </a><a class="related-post" href="/2021/04/hql-%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0-%E8%81%9A%E5%90%88/"><div class="related-post-image">
+                                <img src="/2021/04/hql-%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0-%E8%81%9A%E5%90%88/featured-image_hu_f25a034b2bb0a543.jpg" alt="窗口函数-聚合" loading="lazy">
+                            </div><div class="related-post-content">
+                            <span class="related-post-title">窗口函数-聚合</span>
+                        </div>
+                    </a></div>
+        </div><div class="post-nav"><a href="/2021/06/20210607-%E5%8F%AF%E8%A7%86%E5%8C%96-%E5%85%B3%E7%B3%BB%E5%9B%BE/" class="prev" rel="prev" title="pyecharts-关系图"><i class="fa-solid fa-angle-left fa-fw"></i>Previous Post</a>
             <a href="/2021/06/20210619-sql%E8%AE%A1%E7%AE%97psi/" class="next" rel="next" title="SQL计算多个模型分的PSI">Next Post<i class="fa-solid fa-angle-right fa-fw"></i></a></div></div>
 </div><div id="comments" class="single-card"><div id="utterances"></div><noscript>
                 Please enable JavaScript to view the comments powered by <a href="https://utteranc.es/">Utterances</a>.
             </noscript></div></article></div>
             </main>
-            <footer class="footer"><div class="footer-container"><div class="footer-line"><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span> • <span id="busuanzi_container_site_uv">访客数<span id="busuanzi_value_site_uv"></span>人</span></div><div class="footer-line">Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.112.4">Hugo</a> | Theme - <a href="https://github.com/khusika/FeelIt" target="_blank" rel="noopener noreffer" title="FeelIt 1.0.2"><i class="fa-solid fa-hand-holding-heart fa-fw"></i> FeelIt</a>
-        </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright fa-fw"></i><span itemprop="copyrightYear">2020 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://www.linkedin.com/in/unclehuzi/">胡子叔叔</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
+            <footer class="footer"><div class="footer-container"><div class="footer-line"><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span> • <span id="busuanzi_container_site_uv">访客数<span id="busuanzi_value_site_uv"></span>人</span></div><div class="footer-line">Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.160.0 (652fc5acddf94e0501f778e196a8b630566b39ad)">Hugo</a> | Theme - <a href="https://github.com/khusika/FeelIt" target="_blank" rel="noopener noreffer" title="FeelIt 1.0.3"><i class="fa-solid fa-hand-holding-heart fa-fw"></i> FeelIt</a>
+        </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright fa-fw"></i><span itemprop="copyrightYear">2020 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/"></a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
 </div>
 <script>
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker
-        .register('/sw.min.js?version=1.0.1', { scope: '/' })
+        .register('/sw.min.js?version=1.0.3-1795767379', { scope: '/' })
         .then(() => {
             console.info('胡子叔叔的小站\u00A0Service Worker Registered');
         }, err => console.error('胡子叔叔的小站\u00A0Service Worker registration failed: ', err));
@@ -404,12 +455,11 @@ if ('serviceWorker' in navigator) {
             console.info('胡子叔叔的小站\u00A0Service Worker Ready');
         });
 }
-</script>
-</footer>
+</script></footer>
         </div>
 
         <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="Back to Top">
                 <i class="fa-solid fa-chevron-up fa-fw"></i>
             </a><a href="#" id="view-comments" class="fixed-button" title="View Comments">
                 <i class="fa-solid fa-comment-alt fa-fw"></i>
-            </a></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.7.2/animate.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery.js@1.4.1-beta.0/dist/css/lightgallery.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/copy-tex.min.css"><script src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.0/dist/autocomplete.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/twemoji@13.1.0/dist/twemoji.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lightgallery.js@1.4.1-beta.0/dist/js/lightgallery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lg-thumbnail.js@1.2.0/dist/lg-thumbnail.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lg-zoom.js@1.3.0/dist/lg-zoom.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.8/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.4.1/sharer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/auto-render.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/copy-tex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/mhchem.min.js"></script><script>window.config={"code":{"copyTitle":"Copy to clipboard","maxShownLines":66},"comment":{"utterances":{"darkTheme":"github-dark","issueTerm":"pathname","label":"","lightTheme":"github-light","repo":"unclehuzi/unclehuzi.github.io"}},"lightGallery":{"actualSize":false,"exThumbImage":"data-thumbnail","hideBarsDelay":2000,"selector":".lightgallery","speed":400,"thumbContHeight":80,"thumbWidth":80,"thumbnail":true},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"search":{"highlightTag":"em","lunrIndexURL":"/index.json","maxResultLength":10,"noResultsFound":"No results found","snippetLength":30,"type":"lunr"},"twemoji":true};</script><script src="/js/theme.min.js"></script></body></html>
+            </a></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.7.2/animate.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery.js@1.4.1-beta.0/dist/css/lightgallery.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/copy-tex.min.css"><script src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.0/dist/autocomplete.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lightgallery.js@1.4.1-beta.0/dist/js/lightgallery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lg-thumbnail.js@1.2.0/dist/lg-thumbnail.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lg-zoom.js@1.3.0/dist/lg-zoom.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.8/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.4.1/sharer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/auto-render.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/copy-tex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/mhchem.min.js"></script><script>window.config={"code":{"copyTitle":"Copy to clipboard","maxShownLines":66},"comment":{"utterances":{"darkTheme":"github-dark","issueTerm":"pathname","label":"","lightTheme":"github-light","repo":"unclehuzi/unclehuzi.github.io"}},"lightGallery":{"actualSize":false,"exThumbImage":"data-thumbnail","hideBarsDelay":2000,"selector":".lightgallery","speed":400,"thumbContHeight":80,"thumbWidth":80,"thumbnail":true},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"search":{"highlightTag":"em","lunrIndexURL":"/index.json","maxResultLength":10,"noResultsFound":"No results found","snippetLength":30,"type":"lunr"},"twemoji":true};</script><script src="/js/theme.min.js"></script></body></html>
