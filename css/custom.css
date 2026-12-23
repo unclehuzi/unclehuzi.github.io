@@ -1,26 +1,28 @@
-/* 正文图片统一视觉规范（项目级覆盖，随页面最后加载） */
-.content img {
+/* 正文图片统一视觉规范（项目级覆盖，随页面最后加载）
+ * 原则：只统一外观与居中，不放大任何图片，不触碰行内 emoji 图标。
+ */
+.content img:not(.emoji) {
   display: block;
+  width: auto;
   height: auto;
   max-width: 100%;
   margin: 1.5rem auto;
   border-radius: 8px;
   border: 1px solid rgba(0, 0, 0, .08);
   box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
-  transition: box-shadow .2s ease, transform .2s ease;
+  transition: box-shadow .2s ease;
 }
 
-/* 大图在懒加载完成后铺满正文栏，避免 60x60 占位图在加载前被拉伸 */
-.content img.img-wide.lazyloaded {
-  width: 100%;
-}
-
-/* 小图（原宽 < 600px）保持原尺寸不放大，套浅底卡片避免视觉失衡 */
-.content img.img-small {
-  width: auto;
-  max-width: 100%;
-  padding: .75rem;
-  background: rgba(127, 127, 127, .05);
+/* twemoji 生成的行内表情：锁定主题原生 1em 行内显示 */
+.content img.emoji {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin: 0 .05em 0 .1em;
+  vertical-align: -.1em;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .content figure {
@@ -32,7 +34,7 @@
   display: block;
 }
 
-.content figure img {
+.content figure img:not(.emoji) {
   margin: 0 auto;
 }
 
@@ -46,13 +48,9 @@
   color: #8c8c8c;
 }
 
-[theme=dark] .content img {
+[theme=dark] .content img:not(.emoji) {
   border-color: rgba(255, 255, 255, .12);
   box-shadow: 0 4px 18px rgba(0, 0, 0, .35);
-}
-
-[theme=dark] .content img.img-small {
-  background: rgba(255, 255, 255, .04);
 }
 
 [theme=dark] .content figure .image-caption:not(:empty) {
@@ -60,11 +58,8 @@
 }
 
 @media (max-width: 768px) {
-  .content img {
+  .content img:not(.emoji) {
     margin: 1.25rem auto;
     border-radius: 6px;
-  }
-  .content img.img-small {
-    padding: .5rem;
   }
 }

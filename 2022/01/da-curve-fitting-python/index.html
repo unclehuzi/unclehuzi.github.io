@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2022-01-13T13:47:15+08:00">
-    <meta property="article:modified_time" content="2026-12-23T14:35:19+08:00">
+    <meta property="article:modified_time" content="2026-12-23T14:49:53+08:00">
     <meta property="article:tag" content="曲线拟合">
     <meta property="article:tag" content="Python">
     <meta property="og:image" content="https://unclehuzi.github.io/2022/01/da-curve-fitting-python/featured-image_hu_7209e9abb2b8066b.png">
@@ -39,7 +39,7 @@
                             "width":  1824 ,
                             "height":  1094 
                         }],"genre": "posts","keywords": "曲线拟合, Python","wordcount":  390 ,
-        "url": "https:\/\/unclehuzi.github.io\/2022\/01\/da-curve-fitting-python\/","datePublished": "2022-01-13T13:47:15+08:00","dateModified": "2026-12-23T14:35:19+08:00","publisher": {
+        "url": "https:\/\/unclehuzi.github.io\/2022\/01\/da-curve-fitting-python\/","datePublished": "2022-01-13T13:47:15+08:00","dateModified": "2026-12-23T14:49:53+08:00","publisher": {
             "@type": "Organization",
             "name": "胡子叔叔"},"author": {
                 "@type": "Person",
@@ -180,7 +180,7 @@
                 </div><div class="content" id="content"><p>最近接触了曲线拟合（<a href="https://en.wikipedia.org/wiki/Curve_fitting" target="_blank" rel="noopener noreffer">curve fitting</a>），在此简单整理一波Python的实现方式</p>
 <p>依稀记得高中数学课本有提到这个，$x$​​、$y$​​​​ 二维坐标。大致是两种方式：一种是看着像啥样或基于先验知识给出常见函数的关系式，通过数据拟合得到相应的系数；第二种是直接从数据出发，采用“基函数”拟合，和泰勒展开、级数有关系，函数越复杂拟合的越完美，但<strong>泛化</strong>能力就有待考究了，即复杂度越高越容易出现<strong>过拟合</strong></p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://upload.wikimedia.org/wikipedia/commons/a/a8/Regression_pic_assymetrique.gif"
         data-srcset="https://upload.wikimedia.org/wikipedia/commons/a/a8/Regression_pic_assymetrique.gif, https://upload.wikimedia.org/wikipedia/commons/a/a8/Regression_pic_assymetrique.gif 1.5x, https://upload.wikimedia.org/wikipedia/commons/a/a8/Regression_pic_assymetrique.gif 2x"
@@ -260,7 +260,7 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113162513531.png"
         data-srcset="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113162513531.png, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113162513531.png 1.5x, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113162513531.png 2x"
@@ -292,7 +292,7 @@ log_ab=\frac{log_ca}{log_cb}
 $$
 <strong>但但但但是</strong>，<code>numpy.log</code> 是支持数组、列表等形式的，享受 <a href="https://numpy.org/doc/stable/user/basics.broadcasting.html" target="_blank" rel="noopener noreffer">broadcasting</a>带来的快感；而 <code>math.log</code> 只支持单个数字的计算，若传入数组等 <code>array_like</code> 则会报错：<code>TypeError: only size-1 arrays can be converted to Python scalars</code></p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113175124951.png"
         data-srcset="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113175124951.png, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113175124951.png 1.5x, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113175124951.png 2x"
@@ -301,7 +301,7 @@ $$
         title="error" /></p>
 <p>若一定要用 <code>math.log</code> 也是可以的： <code>[math.log(i) for i in [1,2,3,4,5]]</code></p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113180229076.png"
         data-srcset="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113180229076.png, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113180229076.png 1.5x, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220113180229076.png 2x"
@@ -394,7 +394,7 @@ $$
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114144138119.png"
         data-srcset="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114144138119.png, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114144138119.png 1.5x, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114144138119.png 2x"
@@ -404,7 +404,7 @@ $$
 <h3 id="mark">MARK</h3>
 <p>在官方文档会看到 <code>Polynomial</code> 这个类前面套了好几层<code>numpy.polynomial.polynomial.Polynomial</code></p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114140637878.png"
         data-srcset="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114140637878.png, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114140637878.png 1.5x, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114140637878.png 2x"
@@ -413,7 +413,7 @@ $$
         title="class-of-Polynomial" /></p>
 <p>实则关系是 <code>numpy.polynomial</code> 下面有个 <code>polynomial.py</code> 文件，文件里有个类是 <code>Polynomial</code>。同理，剩下五种多项式也是如此，<code>chebyshev.py</code> 有个 <code>Chebyshev</code>类</p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114141225177.png"
         data-srcset="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114141225177.png, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114141225177.png 1.5x, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114141225177.png 2x"
@@ -458,7 +458,7 @@ $$
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114144615412.png"
         data-srcset="https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114144615412.png, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114144615412.png 1.5x, https://raw.githubusercontent.com/unclehuzi/pic/master/img/image-20220114144615412.png 2x"
@@ -484,8 +484,8 @@ $$
     <div class="post-info"><div class="post-info-tag"><span><a href="/tags/%E6%9B%B2%E7%BA%BF%E6%8B%9F%E5%90%88/">曲线拟合</a>
                 </span><span><a href="/tags/python/">Python</a>
                 </span></div><div class="post-info-line"><div class="post-info-mod">
-                <span>Updated on 2026-12-23&nbsp;<a class="git-hash" href="https://github.com/unclehuzi/unclehuzi.github.io/commit/3cb5ffbb77579e5e57c7db55300399e799492e57" target="_blank" title="committed&nbsp;by&nbsp;unclehuzi(weihu0730@gmail.com)&nbsp;3cb5ffb:&nbsp;修复访问量统计、About 正文错位并统一正文图片样式">
-                            <i class="fa-solid fa-hashtag fa-fw"></i>3cb5ffb</a></span>
+                <span>Updated on 2026-12-23&nbsp;<a class="git-hash" href="https://github.com/unclehuzi/unclehuzi.github.io/commit/5b0500387155d86e954e49f556d67d1c0af634be" target="_blank" title="committed&nbsp;by&nbsp;unclehuzi(weihu0730@gmail.com)&nbsp;5b05003:&nbsp;图片统一改为卡片化不放大，修复 emoji 行内错位与收款码拉伸">
+                            <i class="fa-solid fa-hashtag fa-fw"></i>5b05003</a></span>
             </div><div class="post-info-mod"><span>
                             <a class="link-to-markdown" href="/2022/01/da-curve-fitting-python/index.md" target="_blank">Read Markdown</a>
                         </span></div>
@@ -526,7 +526,7 @@ $$
 <script>
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker
-        .register('/sw.min.js?version=1.0.3-1798007751', { scope: '/' })
+        .register('/sw.min.js?version=1.0.3-1798008629', { scope: '/' })
         .then(() => {
             console.info('胡子叔叔的小站\u00A0Service Worker Registered');
         }, err => console.error('胡子叔叔的小站\u00A0Service Worker registration failed: ', err));

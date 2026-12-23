@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2023-05-22T11:28:13+08:00">
-    <meta property="article:modified_time" content="2026-12-23T14:35:19+08:00">
+    <meta property="article:modified_time" content="2026-12-23T14:49:53+08:00">
     <meta property="article:tag" content="大模型时代下的求生">
     <meta property="article:tag" content="ChatGPT">
     <meta property="og:image" content="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/featured-image_hu_c96bf548e301bd11.jpg">
@@ -39,7 +39,7 @@
                             "width":  2828 ,
                             "height":  1218 
                         }],"genre": "posts","keywords": "大模型时代下的求生, ChatGPT","wordcount":  892 ,
-        "url": "https:\/\/unclehuzi.github.io\/2023\/05\/notes-chatgpt_prompt_engineering_for_developers\/","datePublished": "2023-05-22T11:28:13+08:00","dateModified": "2026-12-23T14:35:19+08:00","publisher": {
+        "url": "https:\/\/unclehuzi.github.io\/2023\/05\/notes-chatgpt_prompt_engineering_for_developers\/","datePublished": "2023-05-22T11:28:13+08:00","dateModified": "2026-12-23T14:49:53+08:00","publisher": {
             "@type": "Organization",
             "name": "胡子叔叔"},"author": {
                 "@type": "Person",
@@ -195,7 +195,7 @@
 <p>随着大型语言模型（LLM）的发展，LLM 大致可以分为两种类型，即基础LLM和指令微调LLM。基础LLM是基于文本训练数据，训练出预测下一个单词能力的模型，其通常是在互联网和其他来源的大量数据上训练的。例如，如果你以“从前有一只独角兽”作为提示，基础LLM可能会继续预测“生活在一个与所有独角兽朋友的神奇森林中”。但是，如果你以“法国的首都是什么”为提示，则基础LLM可能会根据互联网上的文章，将答案预测为“法国最大的城市是什么？法国的人口是多少？”，因为互联网上的文章很可能是有关法国国家的问答题目列表。</p>
 <p>许多 LLMs 的研究和实践的动力正在指令调整的 LLMs 上。指令调整的 LLMs 已经被训练来遵循指令。因此，如果你问它，“法国的首都是什么？”，它更有可能输出“法国的首都是巴黎”。指令调整的 LLMs 的训练通常是从已经训练好的基本 LLMs 开始，该模型已经在大量文本数据上进行了训练。然后，使用输入是指令、输出是其应该返回的结果的数据集来对其进行微调，要求它遵循这些指令。然后通常使用一种称为 RLHF（reinforcement learning from human feedback，人类反馈强化学习）的技术进行进一步改进，使系统更能够有帮助地遵循指令。</p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled.png"
         data-srcset="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled.png, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled.png 1.5x, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled.png 2x"
@@ -224,7 +224,7 @@
 <li>
 <p>如果任务做出的假设不一定满足，我们可以告诉模型先检查这些假设，如果不满足，指示并停止执行。你还可以考虑潜在的边缘情况以及模型应该如何处理它们，以避免意外的错误或结果。</p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%201.png"
         data-srcset="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%201.png, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%201.png 1.5x, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%201.png 2x"
@@ -240,7 +240,7 @@
 <li>
 <p>即在要求模型执行实际任务之前，提供给它少量成功执行任务的示例。</p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%202.png"
         data-srcset="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%202.png, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%202.png 1.5x, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%202.png 2x"
@@ -271,7 +271,7 @@
 <p>需要好的迭代过程来不断改进 Prompt。</p>
 <p>类比机器学习开发的流程。通常是先有一个想法，然后再实现它：编写代码，获取数据，训练模型，这会给您一个实验结果。然后您可以查看输出结果，进行错误分析，找出它在哪里起作用或不起作用，甚至可以更改您想要解决的问题的确切思路或方法，然后更改实现并运行另一个实验等等，反复迭代，以获得有效的机器学习模型。</p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%203.png"
         data-srcset="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%203.png, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%203.png 1.5x, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%203.png 2x"
@@ -324,7 +324,7 @@
 <li>
 <p>🌰 情感分析、类型判断、信息提取等task</p>
 <p><img
-        class="lazyload img-small"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%204.png"
         data-srcset="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%204.png, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%204.png 1.5x, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%204.png 2x"
@@ -378,7 +378,7 @@ to play with it myself before I gave it to my daughter.</p>
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"></code></pre></td></tr></table>
 </div>
 </div><p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%205.png"
         data-srcset="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%205.png, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%205.png 1.5x, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%205.png 2x"
@@ -390,7 +390,7 @@ to play with it myself before I gave it to my daughter.</p>
 <h2 id="l7-expanding">L7-Expanding</h2>
 <p>调用接口的时候可以通过设置 <code>temperature</code> 参数以决定response的多样性</p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%206.png"
         data-srcset="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%206.png, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%206.png 1.5x, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%206.png 2x"
@@ -404,7 +404,7 @@ to play with it myself before I gave it to my daughter.</p>
 <p><code>system</code>、<code>assistant</code>、<code>user</code></p>
 <p>角色的设定更多是面向开发者。webUI交互时可以说扮演xxx角色</p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%207.png"
         data-srcset="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%207.png, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%207.png 1.5x, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%207.png 2x"
@@ -596,7 +596,7 @@ to play with it myself before I gave it to my daughter.</p>
 </div>
 </div><p>样式形如👇</p>
 <p><img
-        class="lazyload img-wide"
+        class="lazyload"
         src="/svg/loading.min.svg"
         data-src="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%208.png"
         data-srcset="https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%208.png, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%208.png 1.5x, https://unclehuzi.github.io/2023/05/notes-chatgpt_prompt_engineering_for_developers/ChatGPT%20Prompt%20Engineering%20for%20Developers%20c9153ee72958474f8788a56ad8d03ef0/Untitled%208.png 2x"
@@ -616,8 +616,8 @@ to play with it myself before I gave it to my daughter.</p>
     <div class="post-info"><div class="post-info-tag"><span><a href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%97%B6%E4%BB%A3%E4%B8%8B%E7%9A%84%E6%B1%82%E7%94%9F/">大模型时代下的求生</a>
                 </span><span><a href="/tags/chatgpt/">ChatGPT</a>
                 </span></div><div class="post-info-line"><div class="post-info-mod">
-                <span>Updated on 2026-12-23&nbsp;<a class="git-hash" href="https://github.com/unclehuzi/unclehuzi.github.io/commit/3cb5ffbb77579e5e57c7db55300399e799492e57" target="_blank" title="committed&nbsp;by&nbsp;unclehuzi(weihu0730@gmail.com)&nbsp;3cb5ffb:&nbsp;修复访问量统计、About 正文错位并统一正文图片样式">
-                            <i class="fa-solid fa-hashtag fa-fw"></i>3cb5ffb</a></span>
+                <span>Updated on 2026-12-23&nbsp;<a class="git-hash" href="https://github.com/unclehuzi/unclehuzi.github.io/commit/5b0500387155d86e954e49f556d67d1c0af634be" target="_blank" title="committed&nbsp;by&nbsp;unclehuzi(weihu0730@gmail.com)&nbsp;5b05003:&nbsp;图片统一改为卡片化不放大，修复 emoji 行内错位与收款码拉伸">
+                            <i class="fa-solid fa-hashtag fa-fw"></i>5b05003</a></span>
             </div><div class="post-info-mod"><span>
                             <a class="link-to-markdown" href="/2023/05/notes-chatgpt_prompt_engineering_for_developers/index.md" target="_blank">Read Markdown</a>
                         </span></div>
@@ -635,7 +635,7 @@ to play with it myself before I gave it to my daughter.</p>
 <script>
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker
-        .register('/sw.min.js?version=1.0.3-1798007755', { scope: '/' })
+        .register('/sw.min.js?version=1.0.3-1798008636', { scope: '/' })
         .then(() => {
             console.info('胡子叔叔的小站\u00A0Service Worker Registered');
         }, err => console.error('胡子叔叔的小站\u00A0Service Worker registration failed: ', err));
