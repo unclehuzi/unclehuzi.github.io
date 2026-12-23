@@ -18,17 +18,17 @@
 
 简单理解，人们（尤其是边际买卖双方）对税收（或某种其他政策）会做出相应的反应，使得原本会发生的交易没发生（dT<0）
 
-![Untitled](/Users/huwei/self_improve/blog/unclehuzi.github.io.source/content/posts/notes-principles-of-economics-Ch8-The_Costs_of_Taxation/The Costs  cb2a0/Untitled.png)
+![Untitled](The%20Costs%20%20cb2a0/Untitled.png)
 
 ## 弹性影响无谓损失
 
 供给和需求的弹性越大，税收的无谓损失也越大
 
-![Untitled](/Users/huwei/self_improve/blog/unclehuzi.github.io.source/content/posts/notes-principles-of-economics-Ch8-The_Costs_of_Taxation/The Costs  cb2a0/Untitled 1.png)
+![Untitled](The%20Costs%20%20cb2a0/Untitled%201.png)
 
 ## 税收变动时的无谓损失和税收收入
 
-![Untitled](/Users/huwei/self_improve/blog/unclehuzi.github.io.source/content/posts/notes-principles-of-economics-Ch8-The_Costs_of_Taxation/The Costs  cb2a0/Untitled 2.png)
+![Untitled](The%20Costs%20%20cb2a0/Untitled%202.png)
 
 拉佛曲线却死很好的描述了税收规模和税收收入之间的倒U关系。过去我总局限这种倒U关系，但曲线的拐（顶）点在当下如何得知？尤其是在左侧的时候。正如“物极必反”，这个“极”在哪儿？
 
