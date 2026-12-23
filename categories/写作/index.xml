@@ -3,7 +3,13 @@
         <title>写作 - Category - 胡子叔叔的小站</title>
         <link>https://unclehuzi.github.io/categories/%E5%86%99%E4%BD%9C/</link>
         <description>写作 - Category - 胡子叔叔的小站</description>
-        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Sat, 30 Sep 2023 18:56:15 &#43;0800</lastBuildDate><atom:link href="https://unclehuzi.github.io/categories/%E5%86%99%E4%BD%9C/" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Wed, 23 Dec 2026 11:05:59 &#43;0800</lastBuildDate><atom:link href="https://unclehuzi.github.io/categories/%E5%86%99%E4%BD%9C/" rel="self" type="application/rss+xml" /><item>
+    <title>重启图床</title>
+    <link>https://unclehuzi.github.io/2026/12/%E9%87%8D%E5%90%AF%E5%9B%BE%E5%BA%8A/</link>
+    <pubDate>Wed, 23 Dec 2026 11:05:59 &#43;0800</pubDate><guid>https://unclehuzi.github.io/2026/12/%E9%87%8D%E5%90%AF%E5%9B%BE%E5%BA%8A/</guid>
+    <description><![CDATA[<p>RT</p>]]></description>
+</item>
+<item>
     <title>将google-colab的代码嵌入网站</title>
     <link>https://unclehuzi.github.io/2023/09/blog-google_colab_embedded/</link>
     <pubDate>Sat, 30 Sep 2023 18:56:15 &#43;0800</pubDate><guid>https://unclehuzi.github.io/2023/09/blog-google_colab_embedded/</guid>
@@ -56,12 +62,6 @@
     <link>https://unclehuzi.github.io/2020/04/%E8%AE%BA%E6%96%87%E4%B8%93%E9%A2%98-%E8%8B%8F%E5%AE%81%E8%AF%84%E8%AE%BA%E6%95%B0%E6%8D%AE/</link>
     <pubDate>Sun, 05 Apr 2020 11:44:44 &#43;0800</pubDate><guid>https://unclehuzi.github.io/2020/04/%E8%AE%BA%E6%96%87%E4%B8%93%E9%A2%98-%E8%8B%8F%E5%AE%81%E8%AF%84%E8%AE%BA%E6%95%B0%E6%8D%AE/</guid>
     <description><![CDATA[<p>关于爬虫的文章，之前写过两篇：</p>]]></description>
-</item>
-<item>
-    <title>【论文专题】Bootstrapping</title>
-    <link>https://unclehuzi.github.io/2020/03/%E8%AE%BA%E6%96%87%E4%B8%93%E9%A2%98-bootstrapping/</link>
-    <pubDate>Mon, 30 Mar 2020 15:42:34 &#43;0800</pubDate><guid>https://unclehuzi.github.io/2020/03/%E8%AE%BA%E6%96%87%E4%B8%93%E9%A2%98-bootstrapping/</guid>
-    <description><![CDATA[<p>Bootstrapping基本思想</p>]]></description>
 </item>
 </channel>
 </rss>
